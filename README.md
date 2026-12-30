@@ -141,7 +141,7 @@ Why the difference between the two fallbacks: SolarMan's portal uses a plain bea
 
 ## Quick start (≈10 minutes)
 
-**Prerequisites:** Node.js 22.13 or newer, a free [Cloudflare account](https://dash.cloudflare.com/sign-up), and Git. `.nvmrc` pins 22, the version the automated checks use; newer versions are fine to develop on.
+**Prerequisites:** Node.js 22.19 or newer, a free [Cloudflare account](https://dash.cloudflare.com/sign-up), and Git. `.nvmrc` pins 22, the version the automated checks use; newer versions are fine to develop on.
 
 ```bash
 git clone https://github.com/<you>/SolarLens.git

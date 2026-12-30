@@ -14,6 +14,21 @@ the announcement.
 When a release is tagged, `version` in `package.json` is set to match it, so a
 checkout of any tag says which release it is.
 
+## [Unreleased]
+
+### Changed
+
+- **Developing needs Node.js 22.19 or newer**, where 22.13 did: wrangler asks
+  for it from 4.173 on. `.nvmrc` still says 22, whose newest version is past it.
+
+### Security
+
+- **wrangler 4.177**, the tool that builds, deploys and migrates, past
+  advisories in what it brings with it: `ws`
+  ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)) and
+  `semver` ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)).
+  Development tools only, nothing the Worker serves.
+
 ## [3.0.3] — 2026-12-30
 
 A security update of Hono, the framework the Worker is built on, for an
