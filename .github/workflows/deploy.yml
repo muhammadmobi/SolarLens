@@ -94,12 +94,13 @@ jobs:
             echo "Serving commit: $commit"
           fi
 
-      # A restore point, before anything changes the database. D1 keeps thirty
-      # days of history (Time Travel) whatever this does; the bookmark is the
-      # exact moment to go back to, written where the person who approved this
-      # run will find it. Rolling the Worker back never needs it - migrations
-      # only add - but a migration that damaged data would. Not fatal: a
-      # database that cannot report its bookmark can still be migrated.
+      # A restore point, before anything changes the database. D1 keeps its own
+      # history (Time Travel) whatever this does - seven days of it on Workers
+      # Free, thirty on Workers Paid - and the bookmark is the exact moment to go
+      # back to, written where the person who approved this run will find it, with
+      # how long it is good for. Rolling the Worker back never needs it -
+      # migrations only add - but a migration that damaged data would. Not fatal:
+      # a database that cannot report its bookmark can still be migrated.
       - name: Mark a restore point in the database
         run: |
           if out=$(npm run --silent cf -- d1 time-travel info solar-lens --json 2>/dev/null) \
@@ -108,7 +109,7 @@ jobs:
             {
               echo "### Database restore point"
               echo
-              echo "Taken before this run's migrations. To put the database back to it:"
+              echo "Taken before this run's migrations. To put the database back to it, within 7 days on Workers Free or 30 on Workers Paid:"
               echo
               echo '```'
               echo "npm run cf -- d1 time-travel restore solar-lens --bookmark=$bookmark"
@@ -116,7 +117,7 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             echo "Restore point: $bookmark"
           else
-            echo "Could not read a restore point; D1 Time Travel still keeps thirty days, by time." >> "$GITHUB_STEP_SUMMARY"
+            echo "Could not read a restore point; D1 Time Travel can still go back by time, 7 days on Workers Free or 30 on Workers Paid." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       # Migrations are additive by rule, so the version currently serving keeps

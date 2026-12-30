@@ -1231,9 +1231,10 @@ reviewer, and nothing deploys until someone approves the run on GitHub.
 
 1. **Remember the version serving right now**, which is what a rollback needs.
 2. **Mark a restore point in the database** - a D1 Time Travel bookmark, written
-   into the run's summary with the command that restores it. Rolling the Worker
-   back never needs it, since migrations only add; a migration that damaged
-   data would.
+   into the run's summary with the command that restores it. It is good for 7
+   days on Workers Free and 30 on Workers Paid, which is how far back D1 keeps
+   its history. Rolling the Worker back never needs it, since migrations only
+   add; a migration that damaged data would.
 3. **Apply database migrations** (`npm run db:remote`). Migrations stay additive
    by rule, so the version still serving keeps working against the new schema -
    which is what makes rolling back the Worker alone a safe answer.
