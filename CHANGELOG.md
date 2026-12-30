@@ -21,6 +21,13 @@ checkout of any tag says which release it is.
 - **Developing needs Node.js 22.19 or newer**, where 22.13 did: wrangler asks
   for it from 4.173 on. `.nvmrc` still says 22, whose newest version is past it.
 
+### Fixed
+
+- **A deploy says how long its restore point is good for**, and says it right.
+  It claimed D1 keeps thirty days of history; that is Workers Paid, and Workers
+  Free keeps seven. The run's summary now gives both beside the command that
+  restores the database, and so does the README.
+
 ### Security
 
 - **wrangler 4.177**, the tool that builds, deploys and migrates, past
