@@ -73,10 +73,11 @@ mistakes already made here:
 
 ### Where things stand
 
-- **Live:** 3.0.2, released on 24 November 2026 and deployed from `main` -
+- **Live:** 3.0.3, released on 30 December 2026 and deployed from `main` -
   3.0.0 (29 October), every phase of `docs/roadmap.md`, 1 to 14, the review
   before release included; 3.0.1 the same day, a fix to the deploy's note
-  about the relay laptops; and 3.0.2, Hono past five security advisories.
+  about the relay laptops; 3.0.2 (24 November), Hono past five security
+  advisories; and 3.0.3, Hono past one more, in a part SolarLens does not use.
   What changed, and how to bring a copy of 2.x up to it:
   `CHANGELOG.md` and the README's *Upgrading from 2.x*.
 
