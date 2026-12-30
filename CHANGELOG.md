@@ -14,9 +14,20 @@ the announcement.
 When a release is tagged, `version` in `package.json` is set to match it, so a
 checkout of any tag says which release it is.
 
-## [Unreleased]
+## [3.0.3] — 2026-12-30
+
+A security update of Hono, the framework the Worker is built on, for an
+advisory that did not reach SolarLens. Nothing changes on the dashboard.
 
 ### Security
+
+- **Hono 4.13.28**, past a low-severity advisory against every version before
+  4.13.26: its AWS Lambda adapters put the `Host` header into the request's
+  address unchecked, so a request could be routed as another path
+  ([GHSA-fchq-xxfc-3c5m](https://github.com/advisories/GHSA-fchq-xxfc-3c5m)).
+  SolarLens runs on Cloudflare Workers and uses neither adapter. The weekly
+  Security run failed on 28 December all the same, since it asks that nothing
+  the Worker ships has an advisory open, and passes again.
 
 - **Vitest 5.1.1**, with its coverage plugin, past two advisories in
   `@vitest/mocker`
@@ -1862,6 +1873,7 @@ First working aggregator: two clouds, one screen.
 - Raw telemetry is no longer always empty — the `latest` query never selected
   the column it displays.
 
+[3.0.3]: https://github.com/muhammadmobi/SolarLens/compare/v3.0.2...v3.0.3
 [3.0.2]: https://github.com/muhammadmobi/SolarLens/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/muhammadmobi/SolarLens/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/muhammadmobi/SolarLens/compare/v2.11.0...v3.0.0
