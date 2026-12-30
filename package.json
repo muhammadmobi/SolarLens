@@ -5,7 +5,7 @@
   "description": "One screen for all your inverters: SolisCloud + SolarMan, unified.",
   "type": "module",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.19"
   },
   "scripts": {
     "dev": "node scripts/wrangler.mjs dev",
@@ -33,13 +33,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
-    "@cloudflare/workers-types": "^5.20260919.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.4",
     "@vitest/coverage-v8": "^5.1.1",
     "playwright-core": "^1.63.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1",
-    "wrangler": "^4.135.0"
+    "wrangler": "^4.177.0"
   }
 }
